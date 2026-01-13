@@ -1,0 +1,45 @@
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iLCJST0xFX1VTRVIiXSwiaWF0IjoxNzY4MzIxMzI2LCJleHAiOjE3NjgzMjQ5MjZ9.GCZ9Yo7dtcadYCYL7cc5Ax240rgqw05bcB4gAJMuoMU
+
+### POST - Crear tarea
+POST http://localhost:8080/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "taskTitle": "Tarea de ejemplo",
+  "taskDescription": "AAAAA",
+  "idState": 21,
+  "userId": 1
+}
+
+### GET - Todas las tareas
+GET http://localhost:8080/tasks
+Authorization: Bearer {{token}}
+
+### GET - Tarea específica
+GET http://localhost:8080/tasks/1
+Authorization: Bearer {{token}}
+
+### PUT - Actualizar tarea
+PUT http://localhost:8080/tasks/3
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "taskTitle": "Título actualizado",
+  "taskDescription": "Descripción actualizada",
+  "idState": 22,
+  "userId": 1
+}
+
+### DELETE - Eliminar tarea
+DELETE http://localhost:8080/tasks/1
+Authorization: Bearer {{token}}
+
+### GET - Tareas por estado
+GET http://localhost:8080/tasks/state/21
+Authorization: Bearer {{token}}
+
+### GET - Tareas por estado optimizado
+GET http://localhost:8080/tasks/state/optimized/1
+Authorization: Bearer {{token}}

@@ -1,0 +1,47 @@
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iLCJST0xFX1VTRVIiXSwiaWF0IjoxNzY4MzIxMzI2LCJleHAiOjE3NjgzMjQ5MjZ9.GCZ9Yo7dtcadYCYL7cc5Ax240rgqw05bcB4gAJMuoMU
+
+
+### Crear State
+POST http://localhost:8080/states
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "stateDescription": "PENDIENTE",
+    "stateComment": "Estado intermedio de la solicitud"
+}
+
+### Obtener State por ID
+GET http://localhost:8080/states/100
+Authorization: Bearer {{token}}
+
+
+### Actualizar State
+PUT http://localhost:8080/states/22
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "stateDescription": "ACTUALIZADO",
+    "stateComment": "Estado actualizado de la solicitud"
+}
+
+
+### Eliminar State
+DELETE http://localhost:8080/states/22
+
+### Listar todos los States
+GET http://localhost:8080/states
+Authorization: Bearer {{token}}
+
+### Listar todos los StatesJpa
+GET http://localhost:8080/states/jpa
+
+
+### Listar todos los States desde procedimiento almacenado
+GET http://localhost:8080/states/procedure
+Authorization: Bearer {{token}}
+
+### Listar todos los States desde procedimiento almacenado con repository
+GET http://localhost:8080/states/procedure-repository
+Authorization: Bearer {{token}}

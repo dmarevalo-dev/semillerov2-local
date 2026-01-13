@@ -1,0 +1,20 @@
+#Crear la variable {{token}} con el token JWT obtenido al hacer login
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfQURNSU4iLCJST0xFX1VTRVIiXSwiaWF0IjoxNzY4MzIxMzI2LCJleHAiOjE3NjgzMjQ5MjZ9.GCZ9Yo7dtcadYCYL7cc5Ax240rgqw05bcB4gAJMuoMU
+
+
+
+### Ejemplo de petición con autorización Basic
+GET http://localhost:8080/states/1
+Authorization: Bearer {{token}}
+
+
+
+### Login con usuario y contraseña (form-urlencoded)
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "12345"
+}
+
